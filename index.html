@@ -63,7 +63,7 @@
   // Opens the right store for the visitor's phone. The source tag lets the store count visits from this link
   // (?s=<source> overrides the default, letters, digits and _ only). Nothing about the visitor is kept or sent anywhere.
   (function () {
-    var APP_STORE = ""; // the App Store page, once the iPhone version is live (e.g. https://apps.apple.com/sa/app/id…)
+    var APP_STORE = "https://apps.apple.com/app/id6838750233"; // the App Store page (live since 2026-12-04); no country, so each phone opens its own store
     var params = new URLSearchParams(location.search);
     var clean = function (v, d) { return (v && /^[a-z0-9_]{1,30}$/.test(v)) ? v : d; };
     var source = clean(params.get("s"), "link");
