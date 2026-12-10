@@ -56,7 +56,7 @@
   <p class="tag"><span>مصحف المدينة بصفحاته وخطه،</span><span>مع التلاوات والتفسير والتحفيظ.</span><span>بلا إعلانات، وقفٌ لله تعالى.</span></p>
   <a class="store" id="play" href="https://play.google.com/store/apps/details?id=sa.taibah.mushaf">حمّله من Google Play</a>
   <a class="store" id="appstore" href="#" hidden>حمّله من App Store</a>
-  <span class="soon" id="soon" hidden>نسخة الآيفون قريبًا بإذن الله</span>
+  <span class="soon" id="soon" hidden>نسخة الأندرويد قريبًا بإذن الله</span>
   <p class="waqf">«من دلّ على خير فله مثل أجر فاعله» رواه مسلم</p>
 </main>
 <script>
@@ -64,6 +64,9 @@
   // (?s=<source> overrides the default, letters, digits and _ only). Nothing about the visitor is kept or sent anywhere.
   (function () {
     var APP_STORE = "https://apps.apple.com/app/id6838750233"; // the App Store page (live since 2026-12-04); no country, so each phone opens its own store
+    // false until the Android app is public on Google Play (its page answers 404 before that): Android phones then see
+    // «نسخة الأندرويد قريبًا بإذن الله» rather than a missing page. Set it to true on the day it is published.
+    var PLAY_LIVE = false;
     var params = new URLSearchParams(location.search);
     var clean = function (v, d) { return (v && /^[a-z0-9_]{1,30}$/.test(v)) ? v : d; };
     var source = clean(params.get("s"), "link");
@@ -79,15 +82,22 @@
         a.href = APP_STORE + (APP_STORE.indexOf("?") < 0 ? "?" : "&") + "ct=" + source;
         a.hidden = false;
         location.replace(a.href);
-      } else {
-        document.getElementById("soon").hidden = false;
       }
     } else if (/Android/.test(ua)) {
-      location.replace(play);
+      if (PLAY_LIVE) {
+        location.replace(play);
+      } else {
+        document.getElementById("play").hidden = true;
+        document.getElementById("soon").hidden = false;
+      }
     } else if (APP_STORE) {
-      // A computer: both stores, so the visitor picks the phone they have.
+      // A computer: both stores, so the visitor picks the phone they have (Google Play once it is public).
       var b = document.getElementById("appstore");
       b.href = APP_STORE; b.hidden = false;
+      if (!PLAY_LIVE) {
+        document.getElementById("play").hidden = true;
+        document.getElementById("soon").hidden = false;
+      }
     }
   })();
 </script>
