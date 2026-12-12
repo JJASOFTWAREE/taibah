@@ -66,7 +66,7 @@
     var APP_STORE = "https://apps.apple.com/app/id6838750233"; // the App Store page (live since 2026-12-04); no country, so each phone opens its own store
     // false until the Android app is public on Google Play (its page answers 404 before that): Android phones then see
     // «نسخة الأندرويد قريبًا بإذن الله» rather than a missing page. Set it to true on the day it is published.
-    var PLAY_LIVE = false;
+    var PLAY_LIVE = true; // public on Google Play since 2026-12-12
     var params = new URLSearchParams(location.search);
     var clean = function (v, d) { return (v && /^[a-z0-9_]{1,30}$/.test(v)) ? v : d; };
     var source = clean(params.get("s"), "link");
